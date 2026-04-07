@@ -1,0 +1,77 @@
+table dim_date
+	lineageTag: 5d0a4583-550a-4ee8-ac5a-30d3fbfe17c4
+
+	column date_id
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 30630232-1d7f-4496-a526-f1732b0f0f47
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calender_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 8c4ecec6-105d-49f8-9c54-91025121a5bd
+		summarizeBy: none
+		sourceColumn: calender_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calender_year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 45a23115-7c24-4291-8121-b6dff2c18961
+		summarizeBy: none
+		sourceColumn: calender_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d0a42af1-e1ab-450a-afba-82cfcee4241f
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_year_label
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d5ece4b2-8d7c-4e64-9bb6-2005b82dcbfd
+		summarizeBy: none
+		sourceColumn: month_year_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: a022ecd3-a315-4568-8e62-892992d5fcd9
+		summarizeBy: none
+		sourceColumn: month_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Databases("7dwqcvphk3cupdg6up4h7ypmbu-vaer3yflwieurh62z7thtyyku4.datawarehouse.fabric.microsoft.com"),
+				    SalesInsights_Gold = Source{[Name="SalesInsights_Gold"]}[Data],
+				    dbo_dim_date = SalesInsights_Gold{[Schema="dbo",Item="dim_date"]}[Data]
+				in
+				    dbo_dim_date
+
+	annotation PBI_ResultType = Table
+

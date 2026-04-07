@@ -1,0 +1,145 @@
+table fact_transactions
+	lineageTag: 92225515-5317-438a-8bd0-922f40dd9f39
+	sourceLineageTag: [dbo].[fact_transactions]
+
+	column product_id
+		dataType: string
+		lineageTag: 81780684-da17-4f69-8ed3-d1021c30d99a
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: d0d18b7a-137c-444a-92a3-bae55fb3702c
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_id
+		dataType: string
+		lineageTag: 819118ae-4704-426f-a0de-50746ef9d29b
+		sourceLineageTag: market_id
+		summarizeBy: none
+		sourceColumn: market_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 122fc7d0-620c-472f-b888-6c0027f914e9
+		sourceLineageTag: date_id
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 133465c7-a676-412f-bebc-fa74b1472452
+		sourceLineageTag: sales_quantity
+		summarizeBy: sum
+		sourceColumn: sales_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		lineageTag: 1e2c30ef-b777-45fe-a0c2-bdfcdd8a701a
+		sourceLineageTag: currency_code
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_sales_amount
+		dataType: double
+		lineageTag: 3db6c250-6d22-4a1e-90cf-e448fdf69112
+		sourceLineageTag: total_sales_amount
+		summarizeBy: sum
+		sourceColumn: total_sales_amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column selling_price
+		dataType: double
+		lineageTag: 890b48f2-47c5-4b92-bdeb-c108e2ac5a17
+		sourceLineageTag: selling_price
+		summarizeBy: sum
+		sourceColumn: selling_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit_percentage
+		dataType: int64
+		formatString: 0
+		lineageTag: 51b75f80-898d-4082-b59d-0f7697227209
+		sourceLineageTag: profit_percentage
+		summarizeBy: sum
+		sourceColumn: profit_percentage
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_price
+		dataType: double
+		lineageTag: 613b1a32-089f-499f-9e35-9c1118d3125e
+		sourceLineageTag: cost_price
+		summarizeBy: sum
+		sourceColumn: cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit
+		dataType: double
+		lineageTag: 002165ad-85d6-4943-9ba0-988d728e0abe
+		sourceLineageTag: profit
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_profit
+		dataType: double
+		lineageTag: 1e57ecb0-15df-40f3-a5b7-3449fa717650
+		sourceLineageTag: total_profit
+		summarizeBy: sum
+		sourceColumn: total_profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: double
+		lineageTag: 68f5f411-fb27-42b0-82cd-2a39afcadf00
+		sourceLineageTag: total_cost
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_transactions = entity
+		mode: directLake
+		source
+			entityName: fact_transactions
+			schemaName: dbo
+			expressionSource: 'DirectLake - SalesInsights_Gold_Lakehouse'
+

@@ -1,0 +1,38 @@
+table dim_customers
+	lineageTag: c2874e5e-f85f-4881-824f-6029bc77bc4a
+	sourceLineageTag: [dbo].[dim_customers]
+
+	column customer_id
+		dataType: string
+		lineageTag: 66af7e9c-e1ed-4ed2-bb25-6257e3836153
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: 180fd3a1-b364-4be9-9445-3a2308a069e4
+		sourceLineageTag: customer_type
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: a266ae35-7678-4238-815e-8b93c03f6621
+		sourceLineageTag: customer_name
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customers = entity
+		mode: directLake
+		source
+			entityName: dim_customers
+			schemaName: dbo
+			expressionSource: 'DirectLake - SalesInsights_Gold_Lakehouse'
+

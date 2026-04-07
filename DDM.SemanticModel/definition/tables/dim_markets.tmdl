@@ -1,0 +1,42 @@
+table dim_markets
+	lineageTag: 98e0a0da-4e66-43b6-a04f-27c912c49c3e
+
+	column market_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1582d56b-2dcc-41dd-89df-4d83570814d6
+		summarizeBy: none
+		sourceColumn: market_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_zone
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 16a40fe0-bc87-4ed6-ac4c-0fe3871b7504
+		summarizeBy: none
+		sourceColumn: market_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2bec8fb3-0db4-4a2f-8ddf-2d7626716a61
+		summarizeBy: none
+		sourceColumn: market_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_markets = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Databases("7dwqcvphk3cupdg6up4h7ypmbu-vaer3yflwieurh62z7thtyyku4.datawarehouse.fabric.microsoft.com"),
+				    SalesInsights_Gold = Source{[Name="SalesInsights_Gold"]}[Data],
+				    dbo_dim_markets = SalesInsights_Gold{[Schema="dbo",Item="dim_markets"]}[Data]
+				in
+				    dbo_dim_markets
+
+	annotation PBI_ResultType = Table
+

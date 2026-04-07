@@ -1,0 +1,84 @@
+table dim_date
+	lineageTag: c41ef64b-34c2-4786-8f6e-d98df24f934b
+	sourceLineageTag: [dbo].[dim_date]
+
+	column date_id
+		dataType: dateTime
+		formatString: d mmmm
+		lineageTag: 7dace083-5e2e-4547-aed4-edb5e0ec95e8
+		sourceLineageTag: date_id
+		summarizeBy: none
+		sourceColumn: date_id
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column calender_date
+		dataType: dateTime
+		formatString: mmmm
+		lineageTag: eafee46a-416b-4f42-b15c-780c61105013
+		sourceLineageTag: calender_date
+		summarizeBy: none
+		sourceColumn: calender_date
+
+		changedProperty = FormatString
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calender_year
+		dataType: int64
+		formatString: 0
+		lineageTag: ad728dfb-7f60-49f8-85d2-58c5c68e3cbc
+		sourceLineageTag: calender_year
+		summarizeBy: none
+		sourceColumn: calender_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 8c8f0e35-4bc7-4560-b297-209db67f1676
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_id
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_year_label
+		dataType: string
+		lineageTag: 48a58fb3-36b8-459a-a6f7-b424d554c2f6
+		sourceLineageTag: month_year_label
+		summarizeBy: none
+		sourceColumn: month_year_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 662c99c8-98fa-46c8-86bc-a7fe429377c3
+		sourceLineageTag: month_id
+		summarizeBy: none
+		sourceColumn: month_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: 'DirectLake - SalesInsights_Gold_Lakehouse'
+

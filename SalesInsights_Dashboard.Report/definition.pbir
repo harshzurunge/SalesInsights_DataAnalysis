@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/Capstone_Data-Analysis-Sales-Insights;initial catalog=SalesInsights_SemanticModel;integrated security=ClaimsToken;semanticmodelid=ea800d31-4325-4856-9fb2-a742c5243635"
+    }
+  }
+}

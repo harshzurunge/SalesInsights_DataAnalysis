@@ -1,0 +1,9 @@
+expression 'DirectLake - SalesInsights_Gold_Lakehouse' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/e01d09a8-b2ab-4809-9fda-cfe679e30aa7/37a50cce-d24a-4bf2-b155-b1be3619c44d", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: c97400e6-6a9c-41db-9677-e6d92b7d36ec
+
+	annotation PBI_IncludeFutureArtifacts = False
+

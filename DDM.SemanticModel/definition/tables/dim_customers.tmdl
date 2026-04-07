@@ -1,0 +1,42 @@
+table dim_customers
+	lineageTag: 96aef178-a0d3-4788-a561-f5eef42df58d
+
+	column customer_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 38b7fb38-6315-4626-a207-e3f68436e1b2
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: be95789d-ff3b-4592-aa15-36a0319a8ba5
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 93419deb-999f-4039-8d18-e1bad00693d7
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customers = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Databases("7dwqcvphk3cupdg6up4h7ypmbu-vaer3yflwieurh62z7thtyyku4.datawarehouse.fabric.microsoft.com"),
+				    SalesInsights_Gold = Source{[Name="SalesInsights_Gold"]}[Data],
+				    dbo_dim_customers = SalesInsights_Gold{[Schema="dbo",Item="dim_customers"]}[Data]
+				in
+				    dbo_dim_customers
+
+	annotation PBI_ResultType = Table
+

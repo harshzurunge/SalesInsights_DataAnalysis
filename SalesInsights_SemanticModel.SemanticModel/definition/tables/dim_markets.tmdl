@@ -1,0 +1,49 @@
+table dim_markets
+	lineageTag: bd6c8d86-b22d-48ad-88bb-0637dcc5f2d4
+	sourceLineageTag: [dbo].[dim_markets]
+
+	column market_id
+		dataType: string
+		lineageTag: 36967909-9a33-44eb-88ba-f0601156c384
+		sourceLineageTag: market_id
+		summarizeBy: none
+		sourceColumn: market_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_name
+		dataType: string
+		lineageTag: df49308c-940c-48cb-8f69-6ae7cc5fb58c
+		sourceLineageTag: market_name
+		summarizeBy: none
+		sourceColumn: market_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_zone
+		dataType: string
+		lineageTag: ff1e1a3c-34ac-44b8-a677-202c1ebe1e77
+		sourceLineageTag: market_zone
+		summarizeBy: none
+		sourceColumn: market_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'market_zone Hierarchy'
+		lineageTag: be3275d7-5281-4a5b-ad7a-ff57dd4b5c25
+
+		level market_zone
+			lineageTag: ed0b08dc-7d7d-4c3a-98d0-14f689a365f0
+			column: market_zone
+
+		level market_name
+			lineageTag: 2c003442-302a-4ad2-b206-46454514d52c
+			column: market_name
+
+	partition dim_markets = entity
+		mode: directLake
+		source
+			entityName: dim_markets
+			schemaName: dbo
+			expressionSource: 'DirectLake - SalesInsights_Gold_Lakehouse'
+

@@ -1,0 +1,16 @@
+relationship 4b755fea-4a3b-756f-b659-34c4ac11073e
+	fromColumn: fact_transactions.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship d199c617-c122-940d-47b0-38030f0b4509
+	fromColumn: fact_transactions.date_id
+	toColumn: dim_date.date_id
+
+relationship b2bbf3c0-841e-b4a4-097f-4a50b0d4f532
+	fromColumn: fact_transactions.market_id
+	toColumn: dim_markets.market_id
+
+relationship 082334c0-00b2-d910-b879-57bf6f40d2ac
+	fromColumn: fact_transactions.product_id
+	toColumn: dim_products.product_id
+
